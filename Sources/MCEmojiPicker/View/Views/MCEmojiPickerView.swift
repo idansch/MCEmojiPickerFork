@@ -174,7 +174,7 @@ final class MCEmojiPickerView: UIView {
         separatorView.translatesAutoresizingMaskIntoConstraints = false
         separatorView.backgroundColor = Constants.separatorColor
 
-        let scrollView = UIScrollView(axis: .horizontal)
+        let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(categoriesStackView)
         
