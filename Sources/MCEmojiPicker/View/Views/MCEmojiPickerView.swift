@@ -173,25 +173,46 @@ final class MCEmojiPickerView: UIView {
         let separatorView = UIView()
         separatorView.translatesAutoresizingMaskIntoConstraints = false
         separatorView.backgroundColor = Constants.separatorColor
+
+        let scrollView = UIScrollView(axis: .horizontal)
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.addSubview(categoriesStackView)
         
-        addSubview(categoriesStackView)
+        addSubview(scrollView)
         addSubview(separatorView)
         
         NSLayoutConstraint.activate([
             categoriesStackView.leadingAnchor.constraint(
-                equalTo: leadingAnchor,
-                constant: Constants.categoriesStackViewInsets.left
+                equalTo: scrollView.leadingAnchor,
+                constant: 0
             ),
             categoriesStackView.trailingAnchor.constraint(
-                equalTo: trailingAnchor,
-                constant: Constants.categoriesStackViewInsets.right
+                equalTo: scrollView.trailingAnchor,
+                constant: 0
             ),
             categoriesStackView.bottomAnchor.constraint(
-                equalTo: bottomAnchor,
-                constant: -safeAreaInsets.bottom
+                equalTo: scrollView.bottomAnchor,
+                constant: 0
+            ),
+            categoriesStackView.topAnchor.constraint(
+                equalTo: scrollView.topAnchor,
+                constant: 0
             ),
             categoriesStackView.heightAnchor.constraint(
                 equalToConstant: categoriesStackViewHeight
+            ),
+            
+            scrollView.leadingAnchor.constraint(
+                equalTo: leadingAnchor,
+                constant: Constants.categoriesStackViewInsets.left
+            ),
+            scrollView.trailingAnchor.constraint(
+                equalTo: trailingAnchor,
+                constant: Constants.categoriesStackViewInsets.right
+            ),
+            scrollView.bottomAnchor.constraint(
+                equalTo: bottomAnchor,
+                constant: -safeAreaInsets.bottom
             ),
             
             separatorView.leadingAnchor.constraint(equalTo: leadingAnchor),
