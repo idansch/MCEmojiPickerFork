@@ -214,6 +214,9 @@ final class MCEmojiPickerView: UIView {
                 equalTo: bottomAnchor,
                 constant: -safeAreaInsets.bottom
             ),
+            scrollView.heightAnchor.constraint(
+                equalToConstant: categoriesStackViewHeight
+            ),
             
             separatorView.leadingAnchor.constraint(equalTo: leadingAnchor),
             separatorView.trailingAnchor.constraint(equalTo: trailingAnchor),
